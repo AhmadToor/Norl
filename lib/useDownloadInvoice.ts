@@ -1,0 +1,108 @@
+import React, { useState, useCallback } from 'react';
+import { InvoiceData } from '@/components/invoice-types';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { InvoiceProvider } from './invoiceContext';
+import { InvoiceComponent } from './toolsLib/invoiceGenerator';
+
+
+
+interface UseDownloadInvoiceOptions {
+  onSuccess?: () => void;
+  onError?: (error: Error) => void;
+}
+
+interface UseDownloadInvoiceReturn {
+  downloadInvoice: (data: InvoiceData) => Promise<void>;
+  isLoading: boolean;
+  error: Error | null;
+}
+
+export function useDownloadInvoice(
+  options: UseDownloadInvoiceOptions = {}
+): UseDownloadInvoiceReturn {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+  const { onSuccess, onError } = options;
+
+  const downloadInvoice = useCallback(
+    async (invoiceData: InvoiceData) => {
+      setIsLoading(true);
+      setError(null);
+      const invoiceHtml = renderToStaticMarkup(
+        React.createElement(
+          InvoiceProvider,
+          null,
+          React.createElement(InvoiceComponent, { invoiceData })
+        )
+      );
+
+      try {
+        const response = await fetch(`/api/invoice/generate-pdf`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/html',
+          },
+          body: invoiceHtml
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(
+            errorData.message || `Failed to generate PDF: ${response.statusText}`
+          );
+        }
+
+        const contentType = response.headers.get('content-type') || '';
+
+        // If the API returned an error JSON/text, don't download it as a .pdf
+        if (!contentType.toLowerCase().includes('application/pdf')) {
+          const errorText = await response.text().catch(() => '');
+          let message = `Failed to generate PDF: ${response.status} ${response.statusText}`;
+          try {
+            const parsed = JSON.parse(errorText);
+            if (parsed?.message) message = parsed.message;
+          } catch {
+            if (errorText) message = `${message}. ${errorText.slice(0, 500)}`;
+          }
+          throw new Error(message);
+        }
+
+        // Get the blob from response (PDF)
+        const blob = await response.blob();
+        // Create a download link
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+
+        // Generate filename
+        const invoiceNo = invoiceData.invoiceNo || 'download';
+        link.download = `invoice-${invoiceNo}.pdf`;
+
+        // Trigger download
+        document.body.appendChild(link);
+        link.click();
+
+        // Cleanup
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+
+        // Call success callback
+        onSuccess?.();
+      } catch (err) {
+        const error = err instanceof Error ? err : new Error('Unknown error occurred');
+        setError(error);
+        onError?.(error);
+        throw error;
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [onSuccess, onError]
+  );
+
+  return {
+    downloadInvoice,
+    isLoading,
+    error,
+  };
+}
