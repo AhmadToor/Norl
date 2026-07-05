@@ -4,6 +4,7 @@ import { benefits, tools } from "@/lib/content";
 import { getAllArticles } from "@/lib/blog";
 import { ToolPageClient } from "@/components/tool-page-client";
 import { buildMetadata } from "@/lib/seo";
+import { InvoiceProvider } from "@/lib/invoiceContext";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -49,6 +50,7 @@ export default async function ToolPage({
   ]);
 
   return (
+    <InvoiceProvider>
     <ToolPageClient
       title={tool.title}
       slug={tool.slug}
@@ -60,6 +62,7 @@ export default async function ToolPage({
         description: entry.description,
         icon: entry.icon.displayName ?? 'ShieldCheck',
       }))}
-    />
+      />
+      </InvoiceProvider>
   );
 }

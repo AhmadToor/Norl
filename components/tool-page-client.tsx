@@ -4,14 +4,16 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { DownloadButton } from '@/components/download-button';
-import { InvoiceProvider } from '@/lib/invoiceContext';
+import { InvoiceProvider, useInvoice } from '@/lib/invoiceContext';
 import type { InvoiceData } from '@/components/invoice-types';
 import { defaultInvoiceData } from '@/components/invoice-types';
 import type { BlogArticle } from '@/lib/blog';
 import { InvoiceFAQ } from '@/lib/content';
 import { JsonLd } from '@/components/seo-json-ld';
 import {
+  ArrowBigUpIcon,
   ArrowRight,
+  ArrowUp,
   BadgeCheck,
   ShieldCheck,
   type LucideIcon,
@@ -64,8 +66,8 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function ToolPageClient({ title, slug, longDescription, articles, relatedTools, benefits }: ToolPageClientProps) {
   const [invoiceData, setInvoiceData] = useState<InvoiceData>(defaultInvoiceData);
+  const {invoiceRef} = useInvoice();
   return (
-    <InvoiceProvider>
       <div className="container py-12 sm:py-14">
         <JsonLd
           schema={{
@@ -74,7 +76,7 @@ export function ToolPageClient({ title, slug, longDescription, articles, related
             name: title,
             applicationCategory: "BusinessApplication",
             operatingSystem: "All",
-            url: `https://norl.app/tools/${slug}`,
+            url: `${process.env.NEXT_PUBLIC_SITE_URL}/tools/${slug}`,
             description: longDescription,
             offers: {
               "@type": "Offer",
@@ -154,7 +156,21 @@ export function ToolPageClient({ title, slug, longDescription, articles, related
             </div>
           </div>
         )}
-
+        <button 
+          onClick={() => {
+            if (invoiceRef.current) {
+              invoiceRef.current.scrollIntoView({ 
+                behavior: 'smooth',   
+                block: 'center',      
+                inline: 'nearest'
+              });
+            }
+          }}
+          className="fixed md:hidden p-3 border rounded-full bottom-4 right-4 bg-white dark:bg-zinc-900 z-50 cursor-pointer shadow-sm hover:scale-105 active:scale-95 transition-transform"
+          aria-label="Scroll to invoice editor"
+        >
+           <ArrowUp className="h-6 w-6" />
+        </button>
         <section className="py-10 sm:py-12 border-t border-border/60">
           <SectionHeading
             title="Why businesses choose Us"
@@ -232,6 +248,5 @@ export function ToolPageClient({ title, slug, longDescription, articles, related
           </div>
         </section>
       </div>
-    </InvoiceProvider>
   );
 }

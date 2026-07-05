@@ -24,7 +24,7 @@ export default function ContactPage() {
       />
       <article className="mx-auto max-w-[900px] space-y-8">
         <section className="space-y-3 text-center">
-          <h1 className="font-heading text-[30px] font-semibold leading-[1.05] tracking-[-0.06em] sm:text-[48px]">
+          <h1 className="font-heading text-[34px] font-semibold leading-[1.05] tracking-[-0.06em] sm:text-[48px]">
             Contact Us
           </h1>
           <p className="mx-auto max-w-[720px] text-[16px] leading-[1.8] text-muted">

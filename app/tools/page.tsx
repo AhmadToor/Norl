@@ -57,9 +57,9 @@ export default function ToolsPage() {
               {tool.title}
             </h2>
             <p className="mt-2 text-[16px] leading-[1.7] text-muted">{tool.longDescription}</p>
-            <div className="mt-5 flex items-center justify-between gap-4">
+            <div className="mt-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
               <span className="text-[12px] font-medium text-primary">{tool.highlight}</span>
-              <span className="inline-flex h-10 items-center gap-2 rounded-[20px] border border-border bg-card px-4 text-[13px] font-medium text-foreground transition-colors group-hover:border-primary group-hover:text-primary">
+              <span className="inline-flex justify-center h-10 items-center gap-2 rounded-[20px] border border-border bg-card px-4 text-[13px] font-medium text-foreground transition-colors group-hover:border-primary group-hover:text-primary">
                 {tool.cta}
                 <ArrowRight className="h-4 w-4" />
               </span>

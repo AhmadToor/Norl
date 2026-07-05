@@ -23,7 +23,7 @@ export default function AboutPage() {
       />
       <article className="mx-auto max-w-[900px] space-y-8">
         <section className="space-y-4 text-center my-6 mb-8">
-          <h1 className="font-heading text-[24px] font-semibold leading-[1.05] tracking-[-0.06em] sm:text-[40px]">
+          <h1 className="font-heading text-[34px] font-semibold leading-[1.05] tracking-[-0.06em] sm:text-[40px]">
             About Norl
           </h1>
           <p className="mx-auto max-w-[760px] text-[16px] leading-[1.8] text-muted">
