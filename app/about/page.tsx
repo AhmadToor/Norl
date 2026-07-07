@@ -62,7 +62,7 @@ export default function AboutPage() {
   <p className="mt-3 text-[16px] leading-[1.8] text-muted">
     Norl exists to remove that friction. We believe creating professional
     business documents should be fast, intuitive, and accessible to everyone,
-    whether you're a freelancer sending your first invoice or a growing
+    whether you&apos;re a freelancer sending your first invoice or a growing
     business managing hundreds of clients.
   </p>
 </section>
@@ -156,7 +156,7 @@ export default function AboutPage() {
        <section className="rounded-[24px] border border-border bg-card p-6 text-center shadow-sm sm:p-8">
 
   <h2 className="font-heading text-[26px] font-semibold">
-    We're Just Getting Started
+    We&apos;re Just Getting Started
   </h2>
 
   <p className="mt-4 text-[16px] leading-[1.8] text-muted">
@@ -165,7 +165,7 @@ export default function AboutPage() {
   </p>
 
   <p className="mt-4 text-[16px] leading-[1.8] text-muted">
-    Thank you for being part of Norl's journey. We're excited to continue
+    Thank you for being part of Norl&apos;s journey. We&apos;re excited to continue
     building tools that make running a business simpler, faster, and more
     enjoyable for everyone.
   </p>
