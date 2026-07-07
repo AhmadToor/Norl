@@ -5,7 +5,7 @@ export const siteConfig = {
   tagline: "Free online invoice generator and business tools",
   description:
     "Create professional invoices, quotes, and business documents with Norl’s fast, free, and accessible tools.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://norl.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://norl.vercel.app",
   defaultImage: "/logo.png"
 };
 
@@ -54,7 +54,7 @@ export function buildMetadata({
       type,
       images: [
         {
-          url: image,
+          url: "/opengraph-image.png",
           width: 1200,
           height: 630,
           alt: title
@@ -73,7 +73,7 @@ export function buildMetadata({
       ]
     },
     icons: {
-      icon: "/logo.png",
+      icon: "/favicon.ico",
       shortcut: "/logo.png",
       apple: "/logo.png"
     }

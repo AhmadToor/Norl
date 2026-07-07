@@ -26,9 +26,12 @@ export default function AboutPage() {
           <h1 className="font-heading text-[34px] font-semibold leading-[1.05] tracking-[-0.06em] sm:text-[40px]">
             About Norl
           </h1>
-          <p className="mx-auto max-w-[760px] text-[16px] leading-[1.8] text-muted">
-            Simple business tools built to help freelancers and small businesses create professional documents and manage their workflow more efficiently.
-          </p>
+        <p className="mx-auto max-w-[760px] text-[16px] leading-[1.8] text-muted">
+  Norl is building a modern suite of business tools that help freelancers,
+  startups, agencies, and small businesses create professional documents,
+  simplify everyday work, and spend more time growing their business instead
+  of managing paperwork.
+</p>
         </section>
 
         <section className="rounded-[24px] border border-border bg-card p-6 shadow-sm sm:p-8 ">
@@ -45,57 +48,129 @@ export default function AboutPage() {
         </section>
 
         <section className="rounded-[24px] border border-border bg-card p-6 shadow-sm sm:p-8">
-          <h2 className="font-heading text-[24px] font-semibold tracking-[-0.05em]">What We Build</h2>
-          <p className="mt-3 text-[16px] leading-[1.8] text-muted">
-            Norl provides practical tools for everyday business operations, including:
-          </p>
-          <ul className="mt-4 space-y-2 text-[16px] leading-[1.8] text-muted">
-            <li>• Invoice generation</li>
-            <li>• Quote and estimate creation</li>
-            <li>• Business calculators</li>
-            <li>• Professional document templates</li>
-            <li>• Workflow tools for freelancers and service businesses</li>
-          </ul>
-          <p className="mt-4 text-[16px] leading-[1.8] text-muted">
-            We continuously improve our products based on real user needs and feedback.
-          </p>
-        </section>
+  <h2 className="font-heading text-[24px] font-semibold tracking-[-0.05em]">
+    Why Norl Exists
+  </h2>
 
-        <section className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-[20px] border border-border bg-card p-5 shadow-sm">
-            <h3 className="font-heading text-[24px] font-semibold tracking-[-0.04em]">Simplicity</h3>
-            <p className="mt-2 text-[16px] leading-[1.7] text-muted">
-              We believe software should be easy to use without unnecessary complexity.
-            </p>
-          </div>
-          <div className="rounded-[20px] border border-border bg-card p-5 shadow-sm">
-            <h3 className="font-heading text-[24px] font-semibold tracking-[-0.04em]">Trust</h3>
-            <p className="mt-2 text-[16px] leading-[1.7] text-muted">
-              We build tools that prioritize transparency, reliability, and user privacy.
-            </p>
-          </div>
-          <div className="rounded-[20px] border border-border bg-card p-5 shadow-sm">
-            <h3 className="font-heading text-[24px] font-semibold tracking-[-0.04em]">Accessibility</h3>
-            <p className="mt-2 text-[16px] leading-[1.7] text-muted">
-              Professional business tools should be available to businesses of all sizes.
-            </p>
-          </div>
-          <div className="rounded-[20px] border border-border bg-card p-5 shadow-sm">
-            <h3 className="font-heading text-[24px] font-semibold tracking-[-0.04em]">Continuous Improvement</h3>
-            <p className="mt-2 text-[16px] leading-[1.7] text-muted">
-              We continuously improve our products to better serve our users.
-            </p>
-          </div>
-        </section>
+  <p className="mt-3 text-[16px] leading-[1.8] text-muted">
+    Running a business often means juggling invoices, quotes, receipts,
+    documents, calculations, and administrative work across multiple tools.
+    Many existing solutions are expensive, overly complicated, or require
+    subscriptions before users can accomplish simple tasks.
+  </p>
 
-        <section className="rounded-[24px] border border-border bg-card p-6 text-center shadow-sm sm:p-8">
-          <p className="text-[16px] leading-[1.8] text-muted">
-            Thank you for being part of the Norl community.
-          </p>
-          <p className="mt-2 text-[16px] leading-[1.8] text-muted">
-            We&apos;re committed to building tools that help businesses work smarter and grow with confidence.
-          </p>
-        </section>
+  <p className="mt-3 text-[16px] leading-[1.8] text-muted">
+    Norl exists to remove that friction. We believe creating professional
+    business documents should be fast, intuitive, and accessible to everyone,
+    whether you're a freelancer sending your first invoice or a growing
+    business managing hundreds of clients.
+  </p>
+</section>
+
+<section className="rounded-[24px] border border-border bg-card p-6 shadow-sm sm:p-8">
+  <h2 className="font-heading text-[24px] font-semibold tracking-[-0.05em]">
+    What We Build
+  </h2>
+
+  <p className="mt-3 text-[16px] leading-[1.8] text-muted">
+    Norl is starting with professional invoicing, but our vision extends far
+    beyond a single tool.
+  </p>
+
+  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+    <div className="rounded-xl border border-border p-4">
+      <h3 className="font-semibold">Available Today</h3>
+      <ul className="mt-2 space-y-2 text-muted">
+        <li>• Professional Invoice Generator</li>
+        <li>• PDF Export</li>
+        <li>• Multiple Invoice Templates</li>
+        <li>• QR Payment Support</li>
+        <li>• Business Branding</li>
+      </ul>
+    </div>
+
+    <div className="rounded-xl border border-border p-4">
+      <h3 className="font-semibold">Coming Next</h3>
+      <ul className="mt-2 space-y-2 text-muted">
+        <li>• Quotes & Estimates</li>
+        <li>• Receipts</li>
+        <li>• Purchase Orders</li>
+        <li>• Business Calculators</li>
+        <li>• Client Management</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section className="rounded-[24px] border border-border bg-card p-6 shadow-sm sm:p-8">
+  <h2 className="font-heading text-[24px] font-semibold tracking-[-0.05em]">
+    Our Vision
+  </h2>
+
+  <p className="mt-3 text-[16px] leading-[1.8] text-muted">
+    We are building Norl one carefully designed tool at a time.
+  </p>
+
+  <div className="mt-6 space-y-4">
+
+    <div>
+      <span className="font-semibold">Today</span>
+      <p className="text-muted">
+        Professional invoicing made simple.
+      </p>
+    </div>
+
+    <div>
+      <span className="font-semibold">Next</span>
+      <p className="text-muted">
+        Quotes, receipts, purchase orders, and business calculators.
+      </p>
+    </div>
+
+    <div>
+      <span className="font-semibold">Future</span>
+      <p className="text-muted">
+        A complete workspace where small businesses can manage essential
+        documents and workflows from one place.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section className="rounded-[24px] border border-border bg-card p-6 shadow-sm sm:p-8">
+  <h2 className="font-heading text-[24px] font-semibold tracking-[-0.05em]">
+    Why Businesses Choose Norl
+  </h2>
+
+  <ul className="mt-5 space-y-3 text-[16px] leading-[1.8] text-muted">
+    <li>✓ Clean and professional designs</li>
+    <li>✓ Fast document creation</li>
+    <li>✓ No unnecessary complexity</li>
+    <li>✓ Mobile-friendly experience</li>
+    <li>✓ Built with accessibility in mind</li>
+    <li>✓ Continuously improving through user feedback</li>
+  </ul>
+</section>
+
+       <section className="rounded-[24px] border border-border bg-card p-6 text-center shadow-sm sm:p-8">
+
+  <h2 className="font-heading text-[26px] font-semibold">
+    We're Just Getting Started
+  </h2>
+
+  <p className="mt-4 text-[16px] leading-[1.8] text-muted">
+    Every feature we build is guided by one goal: helping businesses spend
+    less time on administration and more time doing meaningful work.
+  </p>
+
+  <p className="mt-4 text-[16px] leading-[1.8] text-muted">
+    Thank you for being part of Norl's journey. We're excited to continue
+    building tools that make running a business simpler, faster, and more
+    enjoyable for everyone.
+  </p>
+
+</section>
       </article>
     </div>
   );
