@@ -28,10 +28,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <Link
-              href="/tools/free-invoice-generator"
+              href="/tools/web-proposal"
               className="inline-flex items-center justify-center rounded-[20px] border border-primary bg-primary px-4 py-2.5 text-xs w-max md:text-[14px] font-medium text-white shadow-sm transition-colors duration-200 hover:bg-primaryHover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              Generate Invoice
+              Create Free Proposal
             </Link>
           </div>
         </div>
@@ -46,7 +46,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <DynamicLogo />
               <p className="max-w-sm text-[16px] leading-7 text-muted">
                 Modern tools for freelancers and small businesses.
-                Create beautiful invoices, quotes, and business documents without accounts, subscriptions, or clutter.
+                Create proposals, contracts, invoices, and quotes without friction.
               </p>
             </div>
 
@@ -55,12 +55,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 Tools
               </h3>
               <div className="flex flex-col gap-3">
+                <Link href="/tools/web-proposal" className="text-[16px] text-muted transition-colors hover:text-foreground">
+                  Free Proposal Generator
+                </Link>
                 <Link href="/tools/free-invoice-generator" className="text-[16px] text-muted transition-colors hover:text-foreground">
                   Free Invoice Generator
                 </Link>
-                {/* <Link href="/tools/quote-generator" className="text-[16px] text-muted transition-colors hover:text-foreground">
-                  Quote Generator
-                </Link> */}
+                <Link href="/tools/web-proposal" className="text-[16px] text-muted transition-colors hover:text-foreground">
+                  Contract Templates
+                </Link>
               </div>
             </nav>
 

@@ -1,5 +1,3 @@
-'use client';
-import React, { useState } from 'react';
 import { InvoiceData } from './invoice-types';
 import { Download, Loader2 } from 'lucide-react';
 import { useDownloadInvoice } from '@/lib/useDownloadInvoice';
@@ -49,7 +47,7 @@ export const DownloadButton: React.FC<InvoicePrintSuiteProps> = ({ invoiceData }
         ) : (
           <>
             <Download className="h-5 w-5 mr-2" />
-            Download Invoice
+            Download PDF
           </>
         )}
       </button>

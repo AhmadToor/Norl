@@ -37,10 +37,48 @@ export function useDownloadInvoice(
       );
 
       try {
+          // Fire-and-forget analytics recording; don't block download flow.
+          (async () => {
+            try {
+              // Fire-and-forget: post analytics to server API so client code doesn't import server-only modules.
+              fetch('/api/analytics/record', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  userEmail: invoiceData?.from?.email || 'anonymous',
+                  eventType: 'invoice_downloaded',
+                  entityId: invoiceData?.invoiceNo,
+                  metadata: {
+                    amount: invoiceData?.items?.reduce((sum, it) => {
+                      const qty = typeof it.qty === 'number' ? it.qty : 1;
+                      const price = typeof it.unitPrice === 'number' ? it.unitPrice : 0;
+                      return sum + Math.round(qty * price * 100);
+                    }, 0),
+                    documentTitle: invoiceData?.invoiceNo,
+                    format: 'pdf'
+                  }
+                })
+              }).catch((e) => console.error('Analytics error', e));
+            } catch (e) {
+              console.error('Analytics error', e);
+            }
+          })();
+
+        // Compute invoice total (dollars) to send as header for server-side analytics
+        const total = invoiceData?.items?.reduce((sum, it) => {
+          const qty = typeof it.qty === 'number' ? it.qty : 1;
+          const price = typeof it.unitPrice === 'number' ? it.unitPrice : 0;
+          return sum + qty * price;
+        }, 0) ?? 0;
+
         const response = await fetch(`/api/invoice/generate-pdf`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/html',
+            'x-user-email': invoiceData?.from?.email || '',
+            'x-total-amount': String(total),
+            'x-event': 'invoice_generated',
+            'x-document-title': invoiceData?.invoiceNo || ''
           },
           body: invoiceHtml
         });

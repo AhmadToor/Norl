@@ -1,12 +1,46 @@
 import puppeteer, { type PDFOptions } from 'puppeteer-core';
 import chromium from '@sparticuz/chromium';
 import { NextResponse, NextRequest } from 'next/server';
+import { recordAnalyticsEvent } from '@/lib/db';
 
 export const runtime = 'nodejs';
 
 export async function POST(request: NextRequest) {
   try {
     const invoiceHtml = await request.text();
+
+    // Collect analytics metadata from headers (sent by client) and record server-side.
+    try {
+      const userEmail = request.headers.get('x-user-email') || undefined;
+      const totalAmount = request.headers.get('x-total-amount');
+      const eventType = request.headers.get('x-event') || undefined;
+      const documentTitle = request.headers.get('x-document-title') || undefined;
+
+      if (eventType && userEmail) {
+        // Fire-and-forget analytics recording so PDF generation isn't blocked.
+        (async () => {
+          try {
+            await recordAnalyticsEvent({
+              userEmail: String(userEmail),
+              eventType: String(eventType),
+              entityId: documentTitle ?? undefined,
+              metadata: {
+                amount: totalAmount ? Math.round(Number(totalAmount) * 100) : undefined,
+                documentTitle,
+                format: 'pdf',
+              },
+            });
+          } catch (e) {
+            // eslint-disable-next-line no-console
+            console.error('Analytics recording failed:', e);
+          }
+        })();
+      }
+    } catch (e) {
+      // swallow header/analytics errors
+      // eslint-disable-next-line no-console
+      console.error('Failed to parse analytics headers', e);
+    }
 
 
     const browser = await puppeteer.launch({

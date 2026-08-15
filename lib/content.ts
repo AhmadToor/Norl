@@ -1,11 +1,8 @@
 import {
   ArrowRight,
   BadgeCheck,
-  BookOpenText,
-  Calculator,
   FileText,
   ShieldCheck,
-  TrendingUp,
   type LucideIcon
 } from "lucide-react";
 
@@ -15,7 +12,7 @@ export type Tool = {
   description: string;
   longDescription: string;
   cta: string;
-  icon: LucideIcon;
+  icon: string | LucideIcon;
   highlight: string;
 };
 
@@ -27,15 +24,26 @@ export const navigation = [
 
 
 export const tools: Tool[] = [
+{
+  slug: "web-proposal",
+  title: "Proposal & Contract Generator",
+  description:
+    "Create professional proposals with scope, pricing, timelines, terms, and deposit requests—then send them to clients in minutes.",
+  longDescription:
+    "Build a polished, client-ready proposal with your scope, deliverables, pricing, timeline, revisions, contract terms, and deposit request—all in one simple workflow.",
+  cta: "Create Proposal",
+  icon: "FileText",
+  highlight: "Turn proposals into paid projects →"
+},
   {
     slug: "free-invoice-generator",
     title: "Free Invoice Generator",
-    description: "Create polished invoices in minutes with a clean, professional layout.",
+    description: "Create polished invoices in minutes with a clean, professional layout once project work is completed.",
     longDescription:
       "A focused invoice workflow that helps freelancers produce clear, branded invoices without extra setup.",
     cta: "Open Tool",
-    icon: FileText,
-    highlight: "Best for recurring client billing"
+    icon: 'FileText',
+    highlight: "Build free invoice →"
   },
   // {
   //   slug: "quote-generator",
@@ -71,18 +79,18 @@ export const tools: Tool[] = [
 
 export const benefits = [
   {
-    title: "No Signups",
-    description: "Create documents instantly, without adding friction to your workday.",
+    title: "Clear Project Terms",
+    description: "Set scope, pricing, timelines, revisions, and deposit terms before work begins.",
     icon: ShieldCheck
   },
   {
-    title: "Free Forever Tools",
-    description: "Use core business tools without subscriptions or distracting paywalls.",
+    title: "Zero Setup For You",
+    description: "Create and download a polished proposal directly in your browser without an account.",
     icon: BadgeCheck
   },
   {
-    title: "Professional PDFs",
-    description: "Send clean, readable documents that feel trustworthy to clients.",
+    title: "100% Free Starter Tools",
+    description: "Create clear business documents instantly without distracting paywalls or complex setups.",
     icon: ArrowRight
   }
 ];

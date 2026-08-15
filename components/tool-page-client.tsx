@@ -49,6 +49,14 @@ function InvoiceAppClientWrapper({
   return <InvoiceAppClient initialData={data} onDataChange={onDataChange} />;
 }
 
+const WebProposalClient = dynamic(
+  () => import('@/lib/toolsLib/webProposal').then((m) => m.ProposalComponent),
+  {
+    ssr: false,
+    loading: () => <div className="p-6">Loading...</div>,
+  }
+);
+
 interface ToolPageClientProps {
   title: string;
   slug: string;
@@ -118,20 +126,30 @@ export function ToolPageClient({ title, slug, longDescription, articles, related
             </h1>
             <p className="max-w-2xl text-[16px] leading-[1.7] text-muted">{longDescription}</p>
             <p className="max-w-2xl text-[15px] leading-[1.7] text-muted">
-              Create a polished invoice in minutes, download a professional PDF, and keep your business admin simple with a tool designed for speed and clarity.
+              {slug === 'web-proposal'
+                ? 'Build professional web design and development proposals with clear scope, deliverables, pricing, timelines, and payment terms—all in minutes.'
+                : 'Create a polished invoice in minutes, download a professional PDF, and keep your business admin simple with a tool designed for speed and clarity.'}
             </p>
           </div>
-          <div className="my-auto hidden sm:flex lg:my-0  flex-wrap gap-3 items-center justify-start sm:justify-end">
-            <DownloadButton invoiceData={invoiceData} />
-          </div>
+          {slug !== 'web-proposal' && (
+            <div className="my-auto hidden sm:flex lg:my-0  flex-wrap gap-3 items-center justify-start sm:justify-end">
+              <DownloadButton invoiceData={invoiceData} />
+            </div>
+          )}
         </div>
 
         <div className="mt-8">
           <section className="rounded-[20px] border border-border bg-card p-4 sm:p-6 shadow-sm">
-            <InvoiceAppClientWrapper data={invoiceData} onDataChange={setInvoiceData} />
-           <div className='mt-3 sm:hidden flex justify-end'>
-             <DownloadButton invoiceData={invoiceData} />
-           </div>
+            {slug === 'web-proposal' ? (
+              <WebProposalClient />
+            ) : (
+              <>
+                <InvoiceAppClientWrapper data={invoiceData} onDataChange={setInvoiceData} />
+                <div className='mt-3 sm:hidden flex justify-end'>
+                  <DownloadButton invoiceData={invoiceData} />
+                </div>
+              </>
+            )}
           </section>
         </div>
 
@@ -145,7 +163,7 @@ export function ToolPageClient({ title, slug, longDescription, articles, related
                   href={`/tools/${entry.slug}`}
                   className="rounded-[20px] border border-border bg-card p-5 text-[16px] shadow-sm transition-all hover:-translate-y-1 hover:shadow-soft"
                 >
-                  <p className="font-medium text-foreground">{entry.title}</p>
+                  <p className="font-semibold text-foreground">{entry.title}</p>
                   <p className="mt-2 text-[16px] leading-[1.7] text-muted">{entry.description}</p>
                   <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-primary">
                     Explore tool

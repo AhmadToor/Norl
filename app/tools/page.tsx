@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, type LucideIcon } from "lucide-react";
+import * as Icons from "lucide-react";
 import { tools } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo-json-ld";
@@ -46,7 +47,14 @@ export default function ToolsPage() {
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <tool.icon className="h-5 w-5" aria-hidden="true" />
+                {
+                  // Resolve icon by name to avoid passing component functions across server/client boundary
+                  (() => {
+                    const iconName = typeof tool.icon === 'string' ? tool.icon : 'FileText';
+                    const Icon = (Icons as unknown as Record<string, LucideIcon>)[iconName] ?? Icons.FileText;
+                    return <Icon className="h-5 w-5" aria-hidden="true" />;
+                  })()
+                }
               </div>
               <span className="inline-flex items-center gap-2 rounded-full bg-primary/5 px-3 py-1 text-[13px] font-medium text-primary">
                 <CheckCircle2 className="h-4 w-4" />
